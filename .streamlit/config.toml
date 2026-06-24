@@ -1,0 +1,6 @@
+[general]
+# 尝试禁用邮箱提示，这是一个非官方但社区讨论过的参数
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false

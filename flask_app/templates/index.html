@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>客户流失预测</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 电信客户流失预测</h1>
+        <form action="/predict" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>性别</label>
+                    <select name="gender">
+                        {% for opt in options.gender %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>老年公民</label>
+                    <select name="senior_citizen">
+                        <option value="0">否</option>
+                        <option value="1">是</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>伴侣</label>
+                    <select name="partner">
+                        {% for opt in options.Partner %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>家属</label>
+                    <select name="dependents">
+                        {% for opt in options.Dependents %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>在网时长 (月)</label>
+                    <input type="number" name="tenure" value="12" min="0" max="72">
+                </div>
+                <div class="form-group">
+                    <label>月费</label>
+                    <input type="number" step="0.01" name="monthly_charges" value="70.0">
+                </div>
+                <div class="form-group">
+                    <label>总费用</label>
+                    <input type="number" step="0.01" name="total_charges" value="1000.0">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>电话服务</label>
+                    <select name="phone_service">
+                        {% for opt in options.PhoneService %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>多线路</label>
+                    <select name="multiple_lines">
+                        {% for opt in options.MultipleLines %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>互联网服务</label>
+                    <select name="internet_service">
+                        {% for opt in options.InternetService %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>在线安全</label>
+                    <select name="online_security">
+                        {% for opt in options.OnlineSecurity %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>在线备份</label>
+                    <select name="online_backup">
+                        {% for opt in options.OnlineBackup %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>设备保护</label>
+                    <select name="device_protection">
+                        {% for opt in options.DeviceProtection %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>技术支持</label>
+                    <select name="tech_support">
+                        {% for opt in options.TechSupport %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>流媒体电视</label>
+                    <select name="streaming_tv">
+                        {% for opt in options.StreamingTV %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>流媒体电影</label>
+                    <select name="streaming_movies">
+                        {% for opt in options.StreamingMovies %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>合同类型</label>
+                    <select name="contract">
+                        {% for opt in options.Contract %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>纸质账单</label>
+                    <select name="paperless_billing">
+                        {% for opt in options.PaperlessBilling %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>付款方式</label>
+                    <select name="payment_method">
+                        {% for opt in options.PaymentMethod %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn">🔮 预测流失概率</button>
+        </form>
+        <hr>
+        <p><a href="/">返回首页</a></p>
+    </div>
+<hr>
+<p>
+    <a href="/feature_importance" target="_blank">📊 查看特征重要性分析</a>
+</p>
+</body>
+</html>
+
+<hr>
+<h2>📤 批量 CSV 预测</h2>
+<p>上传包含客户信息的 CSV 文件，系统将批量预测流失概率。</p>
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button type="submit" class="btn">📊 上传并预测</button>
+</form>

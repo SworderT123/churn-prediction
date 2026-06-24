@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>特征重要性</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 特征重要性分析</h1>
+        <p style="color: #666; margin-bottom: 20px;">
+            🔴 红色 = 该特征增加客户流失风险 &nbsp;|&nbsp; 🟢 绿色 = 该特征降低客户流失风险
+        </p>
+
+        <div style="text-align: center;">
+            <img src="data:image/png;base64,{{ plot_url }}" alt="特征重要性条形图" style="max-width: 100%;">
+        </div>
+
+        <hr>
+        <h3>📋 详细数据</h3>
+        <div style="overflow-x: auto;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>特征</th>
+                        <th>系数</th>
+                        <th>影响方向</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in table_data %}
+                    <tr>
+                        <td>{{ item.feature }}</td>
+                        <td>{{ "%.4f"|format(item.coefficient) }}</td>
+                        <td style="color: {% if item.coefficient > 0 %}red{% else %}green{% endif %};">
+                            {% if item.coefficient > 0 %}⬆️ 增加流失{% else %}⬇️ 降低流失{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br>
+        <a href="/">← 返回首页</a>
+    </div>
+</body>
+</html>
